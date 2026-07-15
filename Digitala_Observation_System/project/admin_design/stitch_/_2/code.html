@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>采集任务管理 - 西华师数智瞭望系统</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for data tables */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001551",
+                        "on-surface-variant": "#434655",
+                        "secondary": "#505f76",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#00496b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline": "#747686",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "primary-container": "#1d4ed8",
+                        "on-primary-container": "#cad3ff",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#abdaff",
+                        "tertiary-container": "#00628d",
+                        "primary": "#0037b0",
+                        "outline-variant": "#c4c5d7",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b7c4ff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#2151da",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed": "#001e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "header-height": "64px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-margin": "24px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "sidebar-width": "260px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar (Shared Components JSON Command) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-highest dark:bg-inverse-surface shadow-sm border-r border-outline-variant flex flex-col z-50" id="sidebar">
+<div class="px-md py-lg flex flex-col gap-xs">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">管理控制台</h1>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">企业级管理后台</p>
+</div>
+<nav class="flex-1 px-sm overflow-y-auto space-y-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">用户管理</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-body-md text-body-md">数据源管理</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary dark:text-inverse-primary font-bold border-l-4 border-primary bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md text-body-md">任务大厅</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="font-body-md text-body-md">AI清洗</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">storage</span>
+<span class="font-body-md text-body-md">数据仓库</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-body-md text-body-md">智能问数</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md text-body-md">数字员工</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span class="font-body-md text-body-md">内容审核</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">可视化大屏</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant p-md">
+<button class="w-full bg-primary-container text-on-primary py-sm rounded-lg font-body-md text-body-md mb-md hover:opacity-90 transition-all active:scale-95">
+                立即更新版本
+            </button>
+<div class="space-y-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">设置</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">退出登录</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-header-height bg-surface dark:bg-surface-dim flex items-center justify-between px-lg z-40 border-b border-outline-variant">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary-container">西华师数智瞭望系统</span>
+<div class="hidden md:flex gap-lg">
+<a class="font-title-lg text-title-lg text-on-surface-variant hover:text-primary transition-all" href="#">首页</a>
+<a class="font-title-lg text-title-lg text-primary border-b-2 border-primary font-bold" href="#">监控</a>
+<a class="font-title-lg text-title-lg text-on-surface-variant hover:text-primary transition-all" href="#">分析</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-full bg-surface-container-low font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all w-64" placeholder="搜索任务..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</div>
+<div class="flex items-center gap-sm ml-md pl-md border-l border-outline-variant cursor-pointer active:opacity-80 transition-all">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyxHetJBvGhxXJ9UIg5CN0dYuDyPIbDotvjJ1hMhWF5bCwlC3X3KPajVxfnsC_Ijw8pfzPMbFf7NF-lPvVI4kFDS2y5Zk6M84iDUfRbKuPzKu8vov3LAB8Nk_lmrkr-xOvL6qCFZOFI47lJDQdSiJ_fNCLcf63xMeEjg15bg9mANs_OEUhsD2r8A02rGNye_O_ReWq8lTTD_bl5AgYUjwiMbRmZ4PaLdkoVWo579ePdDy0ZEFi94quY110pCgA8AYQx5VYGTtoizl8"/>
+<div class="hidden lg:block text-left">
+<p class="font-label-md text-label-md font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Super Administrator</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-header-height min-h-screen bg-background p-lg">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">采集任务管理</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">管理调度系统中的各类数据采集任务，监控执行状态与采集效能。</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg flex items-center gap-sm font-title-lg text-title-lg hover:shadow-lg transition-all active:scale-95" onclick="openModal()">
+<span class="material-symbols-outlined">add_task</span>
+                新建任务
+            </button>
+</div>
+<!-- Dashboard Filter Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-lg">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">全部任务</p>
+<p class="font-headline-sm text-headline-sm">124</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-green-100 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined">play_arrow</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">运行中</p>
+<p class="font-headline-sm text-headline-sm">18</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700">
+<span class="material-symbols-outlined">pause</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">已暂停</p>
+<p class="font-headline-sm text-headline-sm">5</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">任务异常</p>
+<p class="font-headline-sm text-headline-sm">2</p>
+</div>
+</div>
+</div>
+<!-- Task Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-md bg-surface-container-low">
+<div class="flex items-center gap-sm">
+<span class="font-title-lg text-title-lg mr-md">任务列表</span>
+<select class="border-outline-variant bg-surface-container-lowest rounded-lg font-body-md text-body-md px-md py-sm focus:ring-primary">
+<option>全部数据源</option>
+<option>网络爬虫 (Crawler)</option>
+<option>API接口</option>
+</select>
+<select class="border-outline-variant bg-surface-container-lowest rounded-lg font-body-md text-body-md px-md py-sm focus:ring-primary">
+<option>全部状态</option>
+<option>运行中</option>
+<option>成功</option>
+<option>失败</option>
+</select>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" title="刷新数据">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" title="批量导出">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase border-b border-outline-variant">任务名称</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase border-b border-outline-variant">数据源类型</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase border-b border-outline-variant">调度计划 (Cron)</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase border-b border-outline-variant">当前状态</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase border-b border-outline-variant">上次执行时间</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase border-b border-outline-variant text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">校园新闻实时爬取</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">ID: TASK-10293</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs rounded bg-blue-100 text-blue-700 font-label-md text-label-md">Crawler</span>
+</td>
+<td class="px-lg py-md">
+<code class="bg-surface-container-high px-2 py-1 rounded font-body-md text-body-md">0 0/15 * * * ?</code>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-green-600">
+<span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
+<span class="font-body-md text-body-md">运行中</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">2023-11-20 14:15:00</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-amber-600 transition-colors" title="暂停"><span class="material-symbols-outlined">pause_circle</span></button>
+<button class="p-1 hover:text-error transition-colors" title="停止"><span class="material-symbols-outlined">stop_circle</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="编辑"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="查看日志"><span class="material-symbols-outlined">description</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">教务系统课程同步</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">ID: TASK-10294</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs rounded bg-purple-100 text-purple-700 font-label-md text-label-md">API</span>
+</td>
+<td class="px-lg py-md">
+<code class="bg-surface-container-high px-2 py-1 rounded font-body-md text-body-md">0 0 2 * * ?</code>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>
+<span class="font-body-md text-body-md">成功</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">2023-11-20 02:00:01</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-green-600 transition-colors" title="启动"><span class="material-symbols-outlined">play_circle</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="编辑"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="查看日志"><span class="material-symbols-outlined">description</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">图书馆借阅流量监控</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">ID: TASK-10295</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs rounded bg-purple-100 text-purple-700 font-label-md text-label-md">API</span>
+</td>
+<td class="px-lg py-md">
+<code class="bg-surface-container-high px-2 py-1 rounded font-body-md text-body-md">0/30 * * * * ?</code>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-body-md text-body-md">失败</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">2023-11-20 14:18:30</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-green-600 transition-colors" title="重试"><span class="material-symbols-outlined">replay</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="编辑"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="查看日志"><span class="material-symbols-outlined">description</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">校友会动态抓取</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">ID: TASK-10296</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs rounded bg-blue-100 text-blue-700 font-label-md text-label-md">Crawler</span>
+</td>
+<td class="px-lg py-md">
+<code class="bg-surface-container-high px-2 py-1 rounded font-body-md text-body-md">0 0 12 * * ?</code>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-amber-600">
+<span class="w-2 h-2 rounded-full bg-amber-600"></span>
+<span class="font-body-md text-body-md">已暂停</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">2023-11-19 12:00:05</td>
+<td class="px-lg py-md text-right">
+<div class="flex items-center justify-end gap-sm opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:text-green-600 transition-colors" title="恢复"><span class="material-symbols-outlined">play_circle</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="编辑"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-primary transition-colors" title="查看日志"><span class="material-symbols-outlined">description</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-lg py-md border-t border-outline-variant flex items-center justify-between bg-surface-container-low">
+<span class="font-body-md text-body-md text-on-surface-variant">共 124 个任务，当前第 1 页</span>
+<div class="flex items-center gap-xs">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-high disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 bg-primary text-on-primary rounded-lg font-bold">1</button>
+<button class="w-10 h-10 hover:bg-surface-container-high rounded-lg font-medium">2</button>
+<button class="w-10 h-10 hover:bg-surface-container-high rounded-lg font-medium">3</button>
+<span class="px-2">...</span>
+<button class="w-10 h-10 hover:bg-surface-container-high rounded-lg font-medium">13</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Create New Task -->
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center p-md" id="modal-overlay">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm">新建采集任务</h3>
+<button class="p-sm hover:bg-surface-container-low rounded-full transition-all" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-lg space-y-lg max-h-[716px] overflow-y-auto custom-scrollbar">
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">任务名称</label>
+<input class="w-full border-outline-variant bg-surface-container-low rounded-lg font-body-md text-body-md px-md py-sm focus:ring-primary focus:border-primary" placeholder="输入任务识别名称" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">数据源绑定</label>
+<select class="w-full border-outline-variant bg-surface-container-low rounded-lg font-body-md text-body-md px-md py-sm focus:ring-primary">
+<option>选择已有的数据源...</option>
+<option>校园门户网站 (Crawler)</option>
+<option>教务数据接口 (API)</option>
+<option>图书馆API总线 (API)</option>
+</select>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+<span>调度配置 (Cron 表达式)</span>
+<a class="text-primary text-[10px] hover:underline" href="#">Cron 助手 ?</a>
+</label>
+<div class="flex gap-sm">
+<input class="flex-1 border-outline-variant bg-surface-container-low rounded-lg font-mono text-body-md px-md py-sm focus:ring-primary" type="text" value="0 0/15 * * * ?"/>
+<button class="px-md py-sm border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary/10">测试执行</button>
+</div>
+<p class="text-[11px] text-on-surface-variant opacity-70">下一次运行时间预计: 2023-11-20 14:30:00</p>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">任务描述 (可选)</label>
+<textarea class="w-full border-outline-variant bg-surface-container-low rounded-lg font-body-md text-body-md px-md py-sm focus:ring-primary" placeholder="详细说明该任务的采集目标和业务价值" rows="3"></textarea>
+</div>
+<div class="p-md bg-surface-container rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined text-sm">settings_suggest</span>
+<span class="font-label-md text-label-md font-bold">高级配置</span>
+</div>
+<div class="flex flex-wrap gap-xl">
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md">异常报警通知</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md">结果自动清洗 (AI)</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input checked="" class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md">保留执行日志</span>
+</label>
+</div>
+</div>
+</div>
+<div class="px-lg py-md bg-surface-container-low flex items-center justify-end gap-md">
+<button class="px-lg py-sm font-title-lg text-title-lg text-on-surface-variant hover:bg-surface-variant rounded-lg transition-all" onclick="closeModal()">取消</button>
+<button class="bg-primary text-on-primary px-xl py-sm rounded-lg font-title-lg text-title-lg hover:shadow-lg transition-all active:scale-95">提交保存</button>
+</div>
+</div>
+</div>
+<script>
+        function openModal() {
+            const modal = document.getElementById('modal-overlay');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal-overlay');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-overlay');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body></html>

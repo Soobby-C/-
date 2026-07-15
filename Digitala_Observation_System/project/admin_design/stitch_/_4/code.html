@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001551",
+                        "on-surface-variant": "#434655",
+                        "secondary": "#505f76",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#00496b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline": "#747686",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "primary-container": "#1d4ed8",
+                        "on-primary-container": "#cad3ff",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#abdaff",
+                        "tertiary-container": "#00628d",
+                        "primary": "#0037b0",
+                        "outline-variant": "#c4c5d7",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b7c4ff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#2151da",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed": "#001e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "header-height": "64px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-margin": "24px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "sidebar-width": "260px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+    </style>
+</head>
+<body class="flex overflow-hidden">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-highest flex flex-col border-r border-outline-variant z-50">
+<div class="p-lg flex flex-col gap-xs">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">管理控制台</h1>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">企业级管理后台</p>
+</div>
+<nav class="flex-1 px-sm py-md overflow-y-auto custom-scrollbar">
+<div class="flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">用户管理</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-body-md text-body-md">数据源管理</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md text-body-md">任务大厅</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="font-body-md text-body-md">AI清洗</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">storage</span>
+<span class="font-body-md text-body-md">数据仓库</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary font-bold border-l-4 border-primary bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-body-md text-body-md">智能问数</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md text-body-md">数字员工</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span class="font-body-md text-body-md">内容审核</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">可视化大屏</span>
+</a>
+</div>
+</nav>
+<div class="mt-auto p-md border-t border-outline-variant flex flex-col gap-sm">
+<button class="w-full flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">设置</span>
+</button>
+<button class="w-full flex items-center gap-md px-md py-sm text-error hover:bg-error-container transition-colors rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">退出登录</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- Top Bar -->
+<header class="h-header-height w-full flex items-center justify-between px-lg bg-surface border-b border-outline-variant z-40">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-md text-headline-md font-bold text-primary-container">西华师范数智嘹望系统</h2>
+<nav class="hidden md:flex gap-md ml-xl">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">首页</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">监控</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">分析</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center bg-surface-container-low px-md py-xs rounded-full gap-sm border border-outline-variant">
+<span class="material-symbols-outlined text-[20px] text-primary">verified_user</span>
+<span class="text-label-md font-label-md text-on-surface-variant">权限等级: <b>高级管理员 (L4)</b></span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">help_outline</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">dark_mode</span>
+</div>
+<div class="flex items-center gap-sm pl-sm border-l border-outline-variant ml-sm">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrHKwQdRZED5odTd5tGKaoRHesFGR0dBG2zv1NtSb71rfi3vPl0PV0VJqBdezhpr6g2dBZoclcDs4zmZKMhs7dVr5tTvj5VHcMMzQj2SkI_S2bGPDExWaH6L_4282Lp1LOBd9tavDJSgjkjSSEz9kKYbOGC_z9PeTC0f1zVPaCAoBc8ynX0urv1d5LPVVhZBitC9hALQGDJ9syzr2y2mE8QxVjK5GIOVnrQU80Z_U9x8bJBQg3enNCtlBlxghLqLxOwpfNxKP6IxYD"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas: Dual Pane -->
+<div class="flex-1 flex overflow-hidden p-gutter gap-gutter bg-background">
+<!-- Left Pane: AI Chat Interface -->
+<section class="flex-[3] flex flex-col glass-effect rounded-xl shadow-sm overflow-hidden">
+<div class="p-md border-b border-outline-variant flex items-center justify-between bg-white">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<h3 class="font-title-lg text-title-lg">AI 智能问数助手</h3>
+</div>
+<div class="flex items-center gap-xs">
+<button class="px-sm py-xs text-label-md font-label-md bg-secondary-container text-on-secondary-container rounded hover:opacity-80">
+                            单仓查询
+                        </button>
+<button class="px-sm py-xs text-label-md font-label-md bg-surface-container-high text-on-surface-variant rounded hover:opacity-80">
+                            跨库联查
+                        </button>
+<span class="material-symbols-outlined text-[20px] cursor-pointer ml-sm">history</span>
+</div>
+</div>
+<!-- Chat Messages Area -->
+<div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg custom-scrollbar bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-surface-container-low">
+<!-- Welcome Msg -->
+<div class="flex gap-md max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-[18px]">bolt</span>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="bg-white p-md rounded-xl rounded-tl-none shadow-sm border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface">您好！我是您的数智嘹望 AI 助手。您可以向我询问任何关于学生成绩、教职员工信息或校园资源消耗的数据。请问有什么可以帮您的？</p>
+</div>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-xs border border-primary text-primary text-label-md rounded-full hover:bg-primary-fixed transition-colors">
+                                    查询上学期学生平均分
+                                </button>
+<button class="px-md py-xs border border-primary text-primary text-label-md rounded-full hover:bg-primary-fixed transition-colors">
+                                    统计图书馆高峰时段
+                                </button>
+</div>
+</div>
+</div>
+<!-- User Question -->
+<div class="flex gap-md flex-row-reverse max-w-[85%] self-end">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center flex-shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">person</span>
+</div>
+<div class="bg-primary text-on-primary p-md rounded-xl rounded-tr-none shadow-md">
+<p class="font-body-md text-body-md">请统计 2023 年计算机学院排名前 10 的学生，并关联他们的科研项目数量。</p>
+</div>
+</div>
+<!-- AI Answer + SQL -->
+<div class="flex gap-md max-w-[90%]">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-[18px]">bolt</span>
+</div>
+<div class="flex flex-col gap-md w-full">
+<div class="bg-white p-md rounded-xl rounded-tl-none shadow-sm border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface mb-md">为您找到 2023 年计算机学院成绩排名前 10 的学生及其参与的科研项目统计结果。我已自动为您执行了跨库联查（教务库 + 科研平台库）。</p>
+<!-- Data Table Mockup -->
+<div class="overflow-hidden border border-outline-variant rounded-lg mb-md">
+<table class="w-full text-left text-label-md">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-sm py-xs font-bold border-b border-outline-variant">姓名</th>
+<th class="px-sm py-xs font-bold border-b border-outline-variant">绩点</th>
+<th class="px-sm py-xs font-bold border-b border-outline-variant">科研项目数</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr><td class="px-sm py-xs">李*明</td><td class="px-sm py-xs text-primary font-bold">4.82</td><td class="px-sm py-xs">5</td></tr>
+<tr><td class="px-sm py-xs">王*华</td><td class="px-sm py-xs text-primary font-bold">4.75</td><td class="px-sm py-xs">3</td></tr>
+<tr><td class="px-sm py-xs">张*</td><td class="px-sm py-xs text-primary font-bold">4.71</td><td class="px-sm py-xs">4</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-label-md text-on-surface-variant italic mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">code</span> 生成的 SQL 逻辑:
+                                </p>
+<div class="bg-inverse-surface text-inverse-on-surface p-sm rounded font-mono text-[12px] leading-relaxed relative group">
+<pre class="whitespace-pre-wrap">SELECT s.name, s.gpa, count(r.id) as project_count
+FROM school_db.students s
+LEFT JOIN research_db.projects r ON s.uid = r.student_id
+WHERE s.dept = 'Computer Science' AND s.year = 2023
+GROUP BY s.id ORDER BY s.gpa DESC LIMIT 10;</pre>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-variant/20 hover:bg-surface-variant/40 p-1 rounded">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-md bg-white border-t border-outline-variant">
+<div class="relative flex items-center">
+<textarea class="w-full pl-md pr-12 py-md border border-outline rounded-xl focus:ring-2 focus:ring-primary focus:border-primary resize-none h-24 font-body-md text-body-md" placeholder="询问关于数据的任何问题..." rows="1"></textarea>
+<button class="absolute right-3 bottom-3 w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="flex gap-md mt-sm px-xs">
+<button class="flex items-center gap-xs text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">attachment</span> 附件
+                        </button>
+<button class="flex items-center gap-xs text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span> 生成图表
+                        </button>
+<button class="flex items-center gap-xs text-label-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">database</span> 切换 MySQL 8.0
+                        </button>
+</div>
+</div>
+</section>
+<!-- Right Pane: Admin Audit & Control -->
+<section class="flex-[1.8] flex flex-col gap-gutter">
+<!-- Audit Dashboard Card -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant p-md flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h4 class="font-title-lg text-title-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">policy</span>
+                            管理审计台
+                        </h4>
+<span class="px-xs py-xs bg-tertiary-container text-on-tertiary-container rounded text-label-md font-bold">审计模式</span>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-md py-sm border border-outline rounded-lg bg-surface-container-low focus:bg-white transition-all text-body-md" placeholder="用自然语言查询用户聊天记录..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="p-sm bg-surface-container-low rounded-lg border border-outline-variant/30">
+<p class="text-label-md text-on-surface-variant mb-xs">今日查询次数</p>
+<p class="text-headline-sm font-bold text-primary">1,284</p>
+</div>
+<div class="p-sm bg-surface-container-low rounded-lg border border-outline-variant/30">
+<p class="text-label-md text-on-surface-variant mb-xs">高风险词拦截</p>
+<p class="text-headline-sm font-bold text-error">12</p>
+</div>
+</div>
+</div>
+<!-- Recent Logs Bento Grid -->
+<div class="flex-1 bg-white rounded-xl shadow-sm border border-outline-variant flex flex-col overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-lowest">
+<p class="font-title-lg text-title-lg">实时审计流</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="divide-y divide-outline-variant">
+<!-- Log Item 1 -->
+<div class="p-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="text-label-md font-bold text-secondary">ID</span>
+</div>
+<div>
+<p class="text-body-md font-bold">李教务员 (ID: 9283)</p>
+<p class="text-label-md text-on-surface-variant">10:45:12 AM</p>
+</div>
+</div>
+<span class="px-xs py-xs bg-primary-fixed text-primary text-[10px] font-bold rounded">数据导出</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-1 italic group-hover:line-clamp-none">"下载全校2023届毕业生薪资统计表..."</p>
+<div class="mt-sm flex gap-xs">
+<span class="text-[10px] px-xs py-0.5 border border-outline-variant rounded">教务库</span>
+<span class="text-[10px] px-xs py-0.5 border border-outline-variant rounded">敏感操作</span>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="p-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="text-label-md font-bold text-secondary">ZX</span>
+</div>
+<div>
+<p class="text-body-md font-bold">未知访客 (IP: 192.168.1.1)</p>
+<p class="text-label-md text-on-surface-variant">10:42:05 AM</p>
+</div>
+</div>
+<span class="px-xs py-xs bg-error-container text-on-error-container text-[10px] font-bold rounded">权限阻断</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-1 italic">"尝试访问核心财务流水详情..."</p>
+<div class="mt-sm flex gap-xs">
+<span class="text-[10px] px-xs py-0.5 border border-error/30 text-error rounded">财务核心库</span>
+<span class="text-[10px] px-xs py-0.5 border border-error/30 text-error rounded">等级限制</span>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="p-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="text-label-md font-bold text-secondary">JS</span>
+</div>
+<div>
+<p class="text-body-md font-bold">张教授 (ID: 4122)</p>
+<p class="text-label-md text-on-surface-variant">10:38:22 AM</p>
+</div>
+</div>
+<span class="px-xs py-xs bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded">常规查询</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-1 italic">"对比各二级学院本月科研产出..."</p>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low border-t border-outline-variant text-center">
+<button class="text-label-md font-bold text-primary hover:underline">查看所有审计日志</button>
+</div>
+</div>
+<!-- Quick Config Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-md shadow-lg">
+<h5 class="font-title-lg text-title-lg mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">settings_suggest</span>
+                        系统策略配置
+                    </h5>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<span class="text-body-md">AI 深度推理模式</span>
+<div class="w-10 h-5 bg-on-primary-container/30 rounded-full relative cursor-pointer">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-md">SQL 结果二级脱敏</span>
+<div class="w-10 h-5 bg-on-primary-container/30 rounded-full relative cursor-pointer">
+<div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg py-sm bg-white text-primary font-bold rounded-lg hover:bg-opacity-90 transition-all">
+                        更新审计全局设置
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Toggle Active State logic for Nav (Simulated)
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                navItems.forEach(i => {
+                    i.classList.remove('text-primary', 'font-bold', 'border-l-4', 'border-primary', 'bg-surface-container-low');
+                    i.classList.add('text-on-surface-variant');
+                });
+                item.classList.remove('text-on-surface-variant');
+                item.classList.add('text-primary', 'font-bold', 'border-l-4', 'border-primary', 'bg-surface-container-low');
+            });
+        });
+
+        // Simple Chat Focus Simulation
+        const chatInput = document.querySelector('textarea');
+        chatInput.addEventListener('focus', () => {
+            chatInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        chatInput.addEventListener('blur', () => {
+            chatInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+
+        // Button Ripple Effect simulation (optional)
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', function() {
+                this.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001551",
+                        "on-surface-variant": "#434655",
+                        "secondary": "#505f76",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#00496b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline": "#747686",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "primary-container": "#1d4ed8",
+                        "on-primary-container": "#cad3ff",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#abdaff",
+                        "tertiary-container": "#00628d",
+                        "primary": "#0037b0",
+                        "outline-variant": "#c4c5d7",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b7c4ff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#2151da",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed": "#001e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "header-height": "64px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-margin": "24px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "sidebar-width": "260px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e0e3e5;
+            border-radius: 10px;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #1d4ed8;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-highest dark:bg-inverse-surface shadow-sm flex flex-col border-r border-outline-variant z-50">
+<div class="p-lg flex flex-col gap-xs">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">管理控制台</h1>
+<p class="text-[10px] text-outline uppercase tracking-widest font-bold">企业级管理后台</p>
+</div>
+</div>
+<nav class="flex flex-col gap-xs">
+<!-- Navigation Mapping: "数字员工" is active -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>用户管理</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span>数据源管理</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span>任务大厅</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+<span>AI清洗</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="storage">storage</span>
+<span>数据仓库</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span>智能问数</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-md px-md py-sm text-primary font-bold border-l-4 border-primary bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span>数字员工</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+<span>内容审核</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>可视化大屏</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-lg border-t border-outline-variant">
+<div class="bg-primary-container/10 p-md rounded-xl mb-lg">
+<p class="text-primary font-bold text-label-md mb-xs">新版本可用</p>
+<button class="w-full py-xs bg-primary text-white rounded-lg text-label-md font-bold active:scale-95 transition-transform">立即更新版本</button>
+</div>
+<div class="flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>设置</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-error hover:bg-error-container/20 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>退出登录</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface border-b border-outline-variant flex items-center justify-between px-lg z-40">
+<div class="flex items-center gap-xl">
+<span class="font-headline-md text-headline-md font-bold text-primary-container">西华师范数智瞭望系统</span>
+<div class="hidden md:flex gap-lg ml-xl">
+<a class="font-title-lg text-on-surface-variant hover:text-primary transition-colors" href="#">首页</a>
+<a class="font-title-lg text-on-surface-variant hover:text-primary transition-colors" href="#">监控</a>
+<a class="font-title-lg text-on-surface-variant hover:text-primary transition-colors" href="#">分析</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="pl-10 pr-md py-sm bg-surface-container-low border-none rounded-full w-64 focus:ring-2 focus:ring-primary text-body-md" placeholder="搜索员工或技能..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-xs"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low p-xs rounded-lg transition-colors">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant bg-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZD6lFHcJFJW0mqIGAt-BAogRF1Lyh7PK0Z7fmvQFvI3qGEAzTJpNOzpV5xqJ2ofOyBWqdhlBd6SyxV_GV8eub4zRRU6nxc_L7MEBcyif4RImUCz4KK6Q7ApnTZ8c3XNY0Mw4iFk0F1lkNmMpn27W8_piUylKNodn29WA1lUZxhFFyAzcd9umAl2vi5CPsVevQPv-HfT3cax10-Phx6hfydDTVe6jIIFiA4TKFDN-CB2_iCOJMSzwKMCaxnqJd3GKauMcSKPzzI6xm"/>
+<span class="font-label-md text-on-surface font-bold">管理员</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-header-height p-lg min-h-screen">
+<div class="max-w-[1400px] mx-auto">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">数字员工管理</h2>
+<p class="text-on-surface-variant font-body-md mt-xs">编排、监控和优化您的 AI 代理与自动化工作流。</p>
+</div>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-lg font-bold shadow-md hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span>新建任务</span>
+</button>
+</div>
+<!-- Management Tabs -->
+<div class="flex border-b border-outline-variant mb-lg">
+<button class="px-xl py-md font-title-lg text-primary border-b-2 border-primary">代理管理</button>
+<button class="px-xl py-md font-title-lg text-on-surface-variant hover:text-primary transition-colors">技能管理 (MCP)</button>
+<button class="px-xl py-md font-title-lg text-on-surface-variant hover:text-primary transition-colors">模型配置</button>
+<button class="px-xl py-md font-title-lg text-on-surface-variant hover:text-primary transition-colors">成本统计</button>
+</div>
+<!-- Bento Grid Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm col-span-1">
+<div class="flex justify-between items-start mb-sm">
+<span class="text-label-md text-outline font-bold uppercase tracking-wider">活跃代理</span>
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<div class="text-headline-md font-bold">12 / 15</div>
+<div class="text-label-md text-emerald-600 mt-xs">↑ 8% 较上周</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm col-span-1">
+<div class="flex justify-between items-start mb-sm">
+<span class="text-label-md text-outline font-bold uppercase tracking-wider">总调用次数</span>
+<span class="material-symbols-outlined text-tertiary">bolt</span>
+</div>
+<div class="text-headline-md font-bold">48,290</div>
+<div class="text-label-md text-emerald-600 mt-xs">↑ 12.4% 较上日</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm col-span-2">
+<div class="flex justify-between items-start mb-sm">
+<span class="text-label-md text-outline font-bold uppercase tracking-wider">模型响应效率</span>
+<span class="material-symbols-outlined text-secondary">speed</span>
+</div>
+<div class="flex items-end gap-md">
+<div class="text-headline-md font-bold">1.24s</div>
+<div class="flex-1 h-2 bg-surface-container-low rounded-full mb-2">
+<div class="h-full bg-primary rounded-full w-[85%]"></div>
+</div>
+</div>
+<div class="text-label-md text-on-surface-variant mt-xs">当前集群压力: <span class="font-bold text-primary">正常</span></div>
+</div>
+</div>
+<!-- Agent List & Logs Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Agent Cards (Left 2/3) -->
+<div class="lg:col-span-2 flex flex-col gap-gutter">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-on-surface">代理列表</h3>
+<div class="flex items-center gap-sm">
+<span class="text-label-md text-outline">排序:</span>
+<select class="bg-transparent border-none text-label-md font-bold text-on-surface focus:ring-0 cursor-pointer">
+<option>最近活跃</option>
+<option>调用频率</option>
+<option>创建时间</option>
+</select>
+</div>
+</div>
+<!-- Agent Card 1 -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm hover:border-primary transition-all p-lg group relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex gap-lg">
+<div class="relative">
+<img alt="Agent Avatar" class="w-16 h-16 rounded-2xl bg-surface-container-low border border-outline-variant" data-alt="A professional 3D rendering of a futuristic AI robotic assistant head with glowing blue eyes and sleek white metallic plating. The robot sits against a clean, minimalist clinical background with soft laboratory lighting. The style is highly detailed corporate tech-forward design with a focus on intelligence and friendly efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbw2e_kQ-jg8ErzwcHu8xBlMKkqJdO-AwwfcrjZ9txkpbhB0H-D4e45_Csl5WA-BirW551jLjl2wbrdpzB5Wd6xxGS-C-bb8iq3683dyOayXE_IY90cLkEseisj_RpseeeWbof22tvar3iyEQopQ4_YbPB7oPWMnkz9fBaljjqfGAdBKg7067aoy55LaoGhrPHvQu1tLPmoFKmkE3vZustWLFxba4B-fRBImVb89OaaoXUfIcetkIB483buzkEHCd1LmZ7tnipr41I"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-xs">
+<h4 class="font-title-lg text-on-surface">内容质检专家 (QA-Agent)</h4>
+<div class="flex items-center gap-sm">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-9 h-5 bg-surface-container-highest rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md">负责对清洗后的数据进行语义一致性检查和事实核验，确保发布内容合规。</p>
+<div class="flex flex-wrap gap-sm">
+<div class="flex items-center gap-xs px-sm py-1 bg-primary-container/10 rounded text-label-md text-primary font-bold">
+<span class="material-symbols-outlined text-[14px]">model_training</span> GPT-4o
+                                    </div>
+<div class="flex items-center gap-xs px-sm py-1 bg-secondary-container/30 rounded text-label-md text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">extension</span> 事实核查工具
+                                    </div>
+<div class="flex items-center gap-xs px-sm py-1 bg-secondary-container/30 rounded text-label-md text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">extension</span> 内容敏感词库
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Agent Card 2 -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm hover:border-primary transition-all p-lg group relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex gap-lg">
+<div class="relative">
+<img alt="Agent Avatar" class="w-16 h-16 rounded-2xl bg-surface-container-low border border-outline-variant" data-alt="A stylized 3D icon of a digital data analyst robot with holographic graphs and charts floating around it. The robot has a translucent blue body with internal circuitry visible, set in a sleek modern office environment. High-key lighting emphasizes its professional data-centric role within a prestigious university's digital twin system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxBxb7kc6kZmmtXKS_CezVNmEuZ-IMwbcWQdIF_r2xshTLwL78fKCKtvT-PfCFcYwVVzUHLDEtUlFO0zVAXAnp4ysrpv_UI46itzz7STcEP_RIeaMhmBH-snldCPpVDDTllaKmZ9DVIr2zRxgm5t44xH_EB5wQZr1tz2PUSGe9-ed57S58t_8hG083yjTmLGcptsT1BPZC2dYDXiV3_arWXnUc6XTQZA79LoJX2s6gzEPp0_qizC_HszFZ612pT64MeStG8T07HWZP"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-xs">
+<h4 class="font-title-lg text-on-surface">数智分析专员 (Insight-Bot)</h4>
+<div class="flex items-center gap-sm">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-9 h-5 bg-surface-container-highest rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md">根据多维数据自动生成周报、月报，并提供智能化的业务增长建议。</p>
+<div class="flex flex-wrap gap-sm">
+<div class="flex items-center gap-xs px-sm py-1 bg-primary-container/10 rounded text-label-md text-primary font-bold">
+<span class="material-symbols-outlined text-[14px]">model_training</span> Claude-3.5-Sonnet
+                                    </div>
+<div class="flex items-center gap-xs px-sm py-1 bg-secondary-container/30 rounded text-label-md text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">extension</span> 数据图表绘制
+                                    </div>
+<div class="flex items-center gap-xs px-sm py-1 bg-secondary-container/30 rounded text-label-md text-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">extension</span> 仓库联通
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Agent Card 3 (Disabled) -->
+<div class="bg-white/60 rounded-xl border border-outline-variant shadow-sm p-lg opacity-80">
+<div class="flex gap-lg">
+<div class="relative">
+<img alt="Agent Avatar" class="w-16 h-16 rounded-2xl bg-surface-container-low border border-outline-variant grayscale" data-alt="A futuristic digital avatar representing a search specialist robot in a clean corporate library setting. The robot features a sophisticated lens-like eye and a glossy black finish with subtle blue neon highlights. Soft shadows and a 12-column grid background emphasize the organized, professional atmosphere of a high-end educational data platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhON8VigUAVKSgQTUAoOPUjb0BdGbpSsIwffeUayn0fRCPjZlTLDx-s4GxCsDx0ZybYVIf8Fd-Da3MN3BC4vTKKruDu8KEgftMg4ZvHs2eVsibKMpQJHy9oz1Bvv3hb1NfluKwl7qHr9uJzBnxGvBsq6zf2_WWoGsS2wsh2nc0aDHnOUxfXxHkiM5P6B2SVHdm-KPoHNu3N0nbQMhuf8zIbLAIpyBkpM5-jZ4UDCTkTU4vwdy_9BU4g3L3DI28WKQ1MiE-Yt2iVudP"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-outline border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-xs">
+<h4 class="font-title-lg text-on-surface">搜索爬虫助手 (Crawler-X)</h4>
+<div class="flex items-center gap-sm">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-9 h-5 bg-surface-container-highest rounded-full transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+<button class="material-symbols-outlined text-outline">more_vert</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md">定期爬取全网相关行业动态并进行结构化入库。当前因 API 限流暂停。</p>
+<div class="flex flex-wrap gap-sm">
+<span class="px-sm py-1 bg-surface-container rounded text-label-md text-outline font-bold">维护中</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Invocation Logs (Right 1/3) -->
+<div class="lg:col-span-1 flex flex-col gap-gutter">
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm flex flex-col h-[calc(100vh-320px)] sticky top-xl">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-lg text-on-surface">实时调用日志</h3>
+<button class="text-primary font-bold text-label-md hover:underline">导出</button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-md">
+<div class="space-y-md">
+<!-- Log Item -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors border-l-2 border-emerald-500">
+<div class="text-label-md font-bold text-outline whitespace-nowrap">14:20:05</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-on-surface">QA-Agent <span class="font-normal text-outline">成功执行任务</span></p>
+<p class="text-label-md text-on-surface-variant truncate">输入: "检查第#2391号文档的事实真实性..."</p>
+<div class="flex items-center gap-sm mt-xs">
+<span class="text-[10px] bg-emerald-100 text-emerald-700 px-1 rounded font-bold">200 OK</span>
+<span class="text-[10px] text-outline">耗时: 840ms</span>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors border-l-2 border-emerald-500">
+<div class="text-label-md font-bold text-outline whitespace-nowrap">14:18:42</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-on-surface">Insight-Bot <span class="font-normal text-outline">连接技能 [SQL-Tool]</span></p>
+<p class="text-label-md text-on-surface-variant truncate">查询: "SELECT count(*) FROM user_logs WHERE..."</p>
+<div class="flex items-center gap-sm mt-xs">
+<span class="text-[10px] bg-emerald-100 text-emerald-700 px-1 rounded font-bold">SUCCESS</span>
+<span class="text-[10px] text-outline">Token: 1,024</span>
+</div>
+</div>
+</div>
+<!-- Log Item (Error) -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors border-l-2 border-error">
+<div class="text-label-md font-bold text-outline whitespace-nowrap">14:15:20</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-error">Crawler-X <span class="font-normal text-outline">任务中断</span></p>
+<p class="text-label-md text-error truncate">错误: 429 Too Many Requests (Rate Limit)</p>
+<div class="mt-xs">
+<span class="text-[10px] bg-error-container text-on-error-container px-1 rounded font-bold">CRITICAL</span>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors border-l-2 border-emerald-500">
+<div class="text-label-md font-bold text-outline whitespace-nowrap">14:10:01</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-on-surface">QA-Agent <span class="font-normal text-outline">会话开启</span></p>
+<p class="text-label-md text-on-surface-variant truncate">用户: 系统定时任务</p>
+<div class="flex items-center gap-sm mt-xs">
+<span class="text-[10px] bg-primary-container/10 text-primary px-1 rounded font-bold">INFO</span>
+</div>
+</div>
+</div>
+<!-- Log Item -->
+<div class="flex gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors border-l-2 border-emerald-500">
+<div class="text-label-md font-bold text-outline whitespace-nowrap">14:05:55</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-on-surface">Insight-Bot <span class="font-normal text-outline">报表生成中...</span></p>
+<div class="w-full h-1 bg-surface-container-low rounded-full mt-sm overflow-hidden">
+<div class="h-full bg-primary w-2/3 animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low border-t border-outline-variant">
+<button class="w-full py-sm bg-white border border-outline-variant rounded-lg text-label-md font-bold hover:bg-surface-container-high transition-colors">查看全部详细日志</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction JS -->
+<script>
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const card = e.target.closest('.bg-white');
+                if(!e.target.checked) {
+                    card.classList.add('opacity-80');
+                } else {
+                    card.classList.remove('opacity-80');
+                }
+            });
+        });
+    </script>
+</body></html>
