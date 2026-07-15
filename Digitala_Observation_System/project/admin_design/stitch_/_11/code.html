@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>西华师范数智瞭望系统 - 数智大屏</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001551",
+                        "on-surface-variant": "#434655",
+                        "secondary": "#505f76",
+                        "on-primary-fixed-variant": "#0039b5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#00496b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed": "#0b1c30",
+                        "outline": "#747686",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "primary-container": "#1d4ed8",
+                        "on-primary-container": "#cad3ff",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#abdaff",
+                        "tertiary-container": "#00628d",
+                        "primary": "#0037b0",
+                        "outline-variant": "#c4c5d7",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b7c4ff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#2151da",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed": "#001e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "header-height": "64px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-margin": "24px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "sidebar-width": "260px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb; /* Light background from design system */
+            color: #191c1e;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr 360px;
+            grid-template-rows: auto 1fr;
+            height: 100vh;
+            gap: 20px;
+            padding: 24px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 55, 176, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px -4px rgba(0, 55, 176, 0.08);
+        }
+        .data-glimmer {
+            background: linear-gradient(90deg, transparent, rgba(29, 78, 216, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: glimmer 3s infinite linear;
+        }
+        @keyframes glimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .word-cloud-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .word-cloud-item:hover {
+            color: #1d4ed8;
+            transform: scale(1.1);
+        }
+        .header-title-glow {
+            text-shadow: 0 0 15px rgba(29, 78, 216, 0.1);
+        }
+        .globe-container {
+            mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- Screen Content Wrapper -->
+<div class="dashboard-grid relative">
+<!-- Header -->
+<header class="col-span-3 flex items-center justify-between px-md py-sm glass-panel border-none bg-white/60">
+<div class="flex items-center gap-md">
+<img alt="Logo" class="w-10 h-10" src="https://lh3.googleusercontent.com/aida/AP1WRLsN7kyKqcUkwkZgZ90JlfFljZ2hBNZbd-xnX_8iPC5ZgSWNCJcAFw1aUorPXl2x0jbXEZUGwDWYSxEm5qydeUH3Nj1pC2iHzPoMTEq50TudKFxbVvjgQx3ngvtp9-QZE6SE173XfFusRnCIe8PhDKlnxI5HhsA5Kyo7CQpPQv943Dpqq2ZXoEpQgjAJ6HJr7u9KJQ2sDRbUuCaxeFzk32QtVCfgNFFt1l7heo-5fYLRvZB6fL1D47uGMgfq"/>
+<h1 class="font-headline-md text-headline-md font-extrabold tracking-tighter header-title-glow text-primary">西华师范数智瞭望系统 - 数智大屏</h1>
+</div>
+<div class="flex gap-xl text-on-surface-variant font-label-md">
+<div class="flex flex-col items-end">
+<span class="text-xs opacity-60">当前时间</span>
+<span class="font-mono text-lg text-primary" id="current-time">--:--:--</span>
+</div>
+<div class="flex flex-col items-end border-l border-outline-variant pl-md">
+<span class="text-xs opacity-60">系统状态</span>
+<span class="text-green-600 flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        运行正常
+                    </span>
+</div>
+</div>
+</header>
+<!-- Left Lateral Panel -->
+<aside class="flex flex-col gap-md">
+<!-- Data Volume Stats -->
+<section class="glass-panel p-md flex-1 flex flex-col">
+<div class="flex items-center gap-sm border-b border-surface-container-highest pb-sm mb-md">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">数据规模统计</h2>
+</div>
+<div class="space-y-lg flex-1">
+<div class="p-md rounded-lg bg-surface-container-low border border-surface-container-highest">
+<p class="text-xs text-on-surface-variant">累计入库数据</p>
+<p class="text-3xl font-bold font-mono text-primary">2,849,120 <span class="text-sm font-normal text-on-surface-variant">GB</span></p>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-sm overflow-hidden">
+<div class="bg-primary h-full w-[78%] data-glimmer"></div>
+</div>
+</div>
+<div class="p-md rounded-lg bg-surface-container-low border border-surface-container-highest">
+<p class="text-xs text-on-surface-variant">今日新增数据</p>
+<p class="text-3xl font-bold font-mono text-tertiary">12,408 <span class="text-sm font-normal text-on-surface-variant">条</span></p>
+<p class="text-xs text-green-600 mt-xs">↑ 12.5% 较昨日同期</p>
+</div>
+<div class="p-md rounded-lg bg-surface-container-low border border-surface-container-highest">
+<p class="text-xs text-on-surface-variant">活跃传感器</p>
+<p class="text-3xl font-bold font-mono text-secondary">1,245 <span class="text-sm font-normal text-on-surface-variant">Units</span></p>
+<div class="flex gap-1 mt-sm">
+<div class="h-4 w-2 bg-primary/40 rounded-xs"></div>
+<div class="h-6 w-2 bg-primary/60 rounded-xs"></div>
+<div class="h-3 w-2 bg-primary/30 rounded-xs"></div>
+<div class="h-8 w-2 bg-primary rounded-xs"></div>
+<div class="h-5 w-2 bg-primary/70 rounded-xs"></div>
+<div class="h-7 w-2 bg-primary/80 rounded-xs"></div>
+<div class="h-4 w-2 bg-primary/50 rounded-xs"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Source Breakdown -->
+<section class="glass-panel p-md h-[280px]">
+<div class="flex items-center gap-sm border-b border-surface-container-highest pb-sm mb-md">
+<span class="material-symbols-outlined text-primary">database</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">数据来源分布</h2>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-center text-body-md">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary"></span>校内物联</span>
+<span class="font-mono text-on-surface">45.2%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mb-sm">
+<div class="bg-primary h-full w-[45%]"></div>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-cyan-600"></span>外部公开</span>
+<span class="font-mono text-on-surface">32.8%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mb-sm">
+<div class="bg-cyan-600 h-full w-[32%]"></div>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-indigo-600"></span>学术论文</span>
+<span class="font-mono text-on-surface">14.0%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mb-sm">
+<div class="bg-indigo-600 h-full w-[14%]"></div>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-outline"></span>其他</span>
+<span class="font-mono text-on-surface">8.0%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-outline h-full w-[8%]"></div>
+</div>
+</div>
+</section>
+</aside>
+<!-- Center Visualization Area -->
+<main class="relative flex flex-col">
+<!-- 3D Globe Container -->
+<div class="flex-1 relative glass-panel border-none bg-transparent flex items-center justify-center">
+<div class="absolute top-0 left-0 p-lg z-10">
+<p class="text-on-surface-variant font-label-md">全球数据流实时监测 (Global Data Flow)</p>
+<div class="mt-sm flex gap-md">
+<div class="px-md py-xs rounded-full bg-primary/10 border border-primary/20 text-xs text-primary font-medium">可视化核心: 3D Globe</div>
+<div class="px-md py-xs rounded-full bg-secondary-container/30 border border-secondary/20 text-xs text-on-secondary-container font-medium">层级: 逻辑地理映射</div>
+</div>
+</div>
+<!-- 3D Globe Placeholder -->
+<div class="w-full h-full flex items-center justify-center relative globe-container">
+<!-- Soft background glow for light theme -->
+<div class="w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-primary/5 via-blue-100/20 to-primary/10 blur-3xl absolute animate-pulse"></div>
+<div class="relative z-0 group cursor-move">
+<img class="w-[450px] h-[450px] object-cover rounded-full shadow-[0_20px_80px_rgba(0,55,176,0.15)] border-4 border-white/80 transition-transform duration-1000 group-hover:rotate-12" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5oDKPsqiAnr8MuH-ySanpCwAcFonizcdeumkwz5fxTUfD9LZ28iicacokD_f8g4OSOn8UAuIRRxhHrSdS9P4IxctpIjBab9lz9reZZGlQ8VC3zHy5JfSf-PHYOKdAYKf0MsnheXVmZXcJ7oJyNfBg0VJLYz1Kyki-TO2IkjSrOGFoxYypkS1WQhiHHyfNrszx6jjCxhVR-jM6T3Vu_Jw_sQS4dACpCqC35rH3Btl0VTj9NknbYCnuZ7oWMnN3kgnE5pNl9BTIZEzG"/>
+<!-- Data Points Overlay -->
+<div class="absolute inset-0 rounded-full overflow-hidden">
+<div class="absolute top-1/4 left-1/2 w-4 h-4 bg-red-500 rounded-full animate-ping opacity-75"></div>
+<div class="absolute bottom-1/3 right-1/4 w-3 h-3 bg-primary rounded-full animate-ping delay-700 opacity-75"></div>
+<div class="absolute top-1/2 left-1/3 w-3 h-3 bg-cyan-500 rounded-full animate-ping delay-1000 opacity-75"></div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-md right-md glass-panel p-md text-xs space-y-md w-64 border-primary/10 bg-white/90">
+<p class="text-primary font-bold">实时节点探测 (Real-time Nodes)</p>
+<div class="flex items-center justify-between text-on-surface">
+<span>节点 #CN-7218</span>
+<span class="text-green-600 font-mono font-bold">稳定</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span>节点 #EU-1029</span>
+<span class="text-amber-600 font-mono font-bold">延迟较长</span>
+</div>
+<div class="flex items-center justify-between text-on-surface">
+<span>节点 #US-4432</span>
+<span class="text-green-600 font-mono font-bold">稳定</span>
+</div>
+</div>
+</div>
+<!-- Bottom Stats Overlay -->
+<div class="h-24 flex gap-md mt-md">
+<div class="flex-1 glass-panel flex items-center px-lg gap-md border-primary/5">
+<span class="material-symbols-outlined text-primary text-3xl">auto_fix_high</span>
+<div>
+<p class="text-xs text-on-surface-variant">清洗成功率</p>
+<p class="text-2xl font-bold font-mono text-primary">99.92%</p>
+</div>
+</div>
+<div class="flex-1 glass-panel flex items-center px-lg gap-md border-primary/5">
+<span class="material-symbols-outlined text-secondary text-3xl">speed</span>
+<div>
+<p class="text-xs text-on-surface-variant">平均响应时延</p>
+<p class="text-2xl font-bold font-mono text-on-surface">42ms</p>
+</div>
+</div>
+<div class="flex-1 glass-panel flex items-center px-lg gap-md border-primary/5">
+<span class="material-symbols-outlined text-tertiary text-3xl">storage</span>
+<div>
+<p class="text-xs text-on-surface-variant">负载状态</p>
+<p class="text-2xl font-bold font-mono text-tertiary">34%</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Lateral Panel -->
+<aside class="flex flex-col gap-md">
+<!-- Cleaning Status Rate -->
+<section class="glass-panel p-md h-[320px]">
+<div class="flex items-center gap-sm border-b border-surface-container-highest pb-sm mb-md">
+<span class="material-symbols-outlined text-primary">data_check</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">AI清洗效能</h2>
+</div>
+<div class="flex flex-col items-center justify-center h-[220px]">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#eceef0" stroke-width="8"></circle>
+<circle class="transition-all duration-1000" cx="80" cy="80" fill="transparent" r="70" stroke="#1d4ed8" stroke-dasharray="440" stroke-dashoffset="44" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold font-mono text-primary">92%</span>
+<span class="text-xs text-on-surface-variant">自动标注率</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md w-full mt-md text-xs text-center">
+<div class="bg-primary/5 text-primary font-medium rounded p-sm border border-primary/10">语义识别: 95%</div>
+<div class="bg-primary/5 text-primary font-medium rounded p-sm border border-primary/10">格式转换: 98%</div>
+</div>
+</div>
+</section>
+<!-- Word Cloud (Hot Keywords) -->
+<section class="glass-panel p-md flex-1 overflow-hidden">
+<div class="flex items-center gap-sm border-b border-surface-container-highest pb-sm mb-md">
+<span class="material-symbols-outlined text-primary">cloud</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">实时文本热词</h2>
+</div>
+<div class="relative h-full flex flex-wrap gap-md justify-center content-center py-xl">
+<span class="word-cloud-item text-4xl font-bold text-primary">人工智能</span>
+<span class="word-cloud-item text-xl text-secondary font-semibold">大数据</span>
+<span class="word-cloud-item text-3xl font-bold text-tertiary">西华师范</span>
+<span class="word-cloud-item text-lg text-primary-container font-medium">边缘计算</span>
+<span class="word-cloud-item text-2xl text-on-surface-variant font-bold">自动驾驶</span>
+<span class="word-cloud-item text-base text-outline">量子纠缠</span>
+<span class="word-cloud-item text-3xl font-bold text-secondary">数智物联</span>
+<span class="word-cloud-item text-lg text-tertiary-fixed-dim font-bold">情感分析</span>
+<span class="word-cloud-item text-2xl text-primary/70">知识图谱</span>
+<span class="word-cloud-item text-xl text-on-tertiary-container">分布式系统</span>
+<span class="word-cloud-item text-lg text-secondary">模型微调</span>
+<span class="word-cloud-item text-2xl text-primary font-extrabold">核心算法</span>
+<span class="word-cloud-item text-base text-on-surface-variant">隐私计算</span>
+</div>
+</section>
+</aside>
+</div>
+<!-- Navigation Overlay (Floating) -->
+<nav class="fixed bottom-lg left-1/2 -translate-x-1/2 glass-panel px-lg py-sm flex gap-xl items-center border-primary/20 bg-white/90 shadow-lg">
+<button class="flex flex-col items-center gap-xs text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md font-bold">总览</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md">地图</span>
+</button>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">配置</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">fullscreen</span>
+<span class="font-label-md">全屏</span>
+</button>
+</nav>
+<script>
+        // Real-time Clock function
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('zh-CN', { hour12: false });
+            const dateString = now.toLocaleDateString('zh-CN');
+            document.getElementById('current-time').innerText = `${dateString} ${timeString}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Simple interactivity for word cloud and items
+        document.querySelectorAll('.word-cloud-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.filter = 'drop-shadow(0 4px 6px rgba(29,78,216,0.15))';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.filter = 'none';
+            });
+        });
+
+        // Simulating data updates
+        setInterval(() => {
+            // Logic for refreshing minor data values
+        }, 5000);
+    </script>
+</body></html>
