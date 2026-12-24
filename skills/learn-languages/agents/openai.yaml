@@ -1,0 +1,13 @@
+interface:
+  display_name: 语言学习教练
+  short_description: 每周一个重点，用十个完整句子、杂听、泛读和真实交流学一门语言
+  default_prompt: 用 $learn-languages 带我从零学一门语言。先确认目标语言，再从生活中的第一句话开始。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
